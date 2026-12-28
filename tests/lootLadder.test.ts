@@ -291,6 +291,7 @@ describe('the bar: a drop of a harder difficulty beats one of the act before it,
   // is each difficulty's step in bases and affixes, which a rare on every base shows.
   let ladders: Cell[][] = [];
   let rareLadders: Cell[][] = [];
+  // Whichever test runs first plays all sixteen ladders: 217 s on one of GitHub's small machines, 333 s on a slow one.
   const ladderOf = (rarity: string) => {
     if (ladders.length === 0) {
       ladders = [220, 221, 222, 223, 224, 225, 226, 227].map((seed) => {
@@ -320,7 +321,7 @@ describe('the bar: a drop of a harder difficulty beats one of the act before it,
       // chain) steps from about 29 to 32; the bases step a little (exceptional 7% of Normal V's, 8% of Nightmare I's).
       expect(higher, rarity).toBeGreaterThan(lower * 1.02);
     }
-  }, 300_000);
+  }, 600_000);
 
   test("HOR-258: Hell's Act I over Nightmare's Act V, every slot: helms, gloves, belts, boots, rings and amulets too", () => {
     for (const rarity of ['magic', 'rare']) {
@@ -338,7 +339,7 @@ describe('the bar: a drop of a harder difficulty beats one of the act before it,
       for (const i of both) expect(hell1[i], `${rarity} ${SLOTS[i]}: Nightmare V ${nightmare5[i]}`).toBeGreaterThan(nightmare5[i] - 1);
       expect(higher, rarity).toBeGreaterThan(lower * 1.01);
     }
-  }, 300_000);
+  }, 600_000);
 
   test.skipIf(!process.env.LOOT_LADDER)('prints the ladder', () => {
     const tables = 'public/d2/itemstats.json';
