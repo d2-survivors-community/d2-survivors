@@ -1,0 +1,76 @@
+node_modules/
+dist/
+# The plain website (tools/site/build.ts, HOR-8691)
+dist-site/
+.DS_Store
+
+# Blizzard game data: extracted locally from your own copy, never committed or hosted publicly.
+*.[mM][pP][qQ]
+public/d2/
+# The landing's screenshots show the game's art: made by tools/landing-shots.ts, never committed (HOR-730).
+public/landing/
+
+# Playwright MCP scratch output
+.playwright-mcp/
+
+# Agent worktrees
+.claude/worktrees/
+
+# Local deploy settings (server address, key path)
+.env.deploy
+
+# The stage (tools/stage.ts, HOR-7871): its storage, worktrees' bundles and the testers' records pulled from staging,
+# which are players' data and never committed (tests/noGameFiles.test.ts).
+.stage/
+
+# Players' Discord messages exported by tools/discord-suggestions.ts
+tools/discord-export/
+
+# The desktop app build and its packages (npm run desktop:dist)
+desktop/dist/
+release/
+# The Windows beta app's package config, written from electron-builder.json by desktop/dist.ts win --beta (HOR-8709)
+desktop/electron-builder.beta.json
+
+# The balance harness's raw runs (tools/harness/matrix.ts); the reports worth keeping go in docs/balance/.
+tools/harness/reports/*
+!tools/harness/reports/baseline/
+tools/harness/reports/baseline/*
+# The push's baselines the gate sets a push against (HOR-2215, pushBaseline.ts): a release's, summed by class.
+!tools/harness/reports/baseline/push-*.json
+
+# The wiki's pages, written from the game's code by each build and dev server (tools/wiki/extract.ts, HOR-3881).
+/wiki/
+/wiki.*/
+/wiki.*.old
+
+# The skill chart's build (npm run skill-chart, HOR-1260): its art is Diablo II's, so it's never committed.
+tools/skill-chart/out/
+
+# Screenshots with Blizzard art, for review only (HOR-357)
+docs/design/automap-shots/
+# The online screens' design shots (HOR-7092's design pass, its prototype with the session notes): D2's art, for the owner's review only.
+docs/design/online-screens-shots/
+# The online screens as built (HOR-7092, tools/online-screens/shots.ts), beside the design's: D2's art too.
+docs/design/online-screens-built/
+# The online messages' before and after (HOR-7811), shot by tools/online-screens: D2's art too.
+docs/design/online-messages-before-after/
+public/fonts-ko/
+public/fonts-zh/
+public/fonts-zh-tw/
+server/dist/
+server/dist-lb/
+
+# Local reference notes, never committed (docs/working.md)
+/reference/
+
+# The online server's local state and secrets (wrangler dev): never committed (HOR-7087).
+online/.wrangler/
+online/.dev.vars
+
+# The online load test's accounts and reports (tools/online-load.ts, HOR-7539): staging sessions, never committed.
+.load/
+
+# The replay benchmark's runs, profiles and tables (tools/replay/benchmark.ts, HOR-7989)
+.bench/
+dist-rework/
